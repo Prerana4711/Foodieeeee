@@ -1,1 +1,2 @@
-Prerana gupta
+https://sunny-biscochitos-03a626.netlify.app/
+TO USE THIS WEBSITE YOU HAVE TO ENABLE CORS EXTENTION BECAUSE IT HAS DIFFERENT DOMAIN API
