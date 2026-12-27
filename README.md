@@ -7,6 +7,7 @@ A food ordering app: browse restaurants near you, explore their menus, and build
 - Search by restaurant, cuisine or area
 - Cuisine chips and quick filters (Ratings 4.5+, Pure Veg, Under 20 mins, Offers), plus sorting; all kept in the URL
 - Menu page with collapsible sections, veg/non-veg marks and an ADD → − 1 + stepper
+- Dish search, a Veg-only switch and section shortcuts in a sticky bar on the menu page
 - Cart with Redux Toolkit: quantities, one restaurant at a time, bill with delivery fee and taxes, saved across refreshes
 - Demo checkout with an order confirmation (no payment, nothing is sent)
 - Loading shimmer, offline notice, error/empty/404 states, lazy-loaded Mart page

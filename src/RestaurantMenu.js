@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { FaStar } from "react-icons/fa";
+import { FaSearch, FaStar } from "react-icons/fa";
 import { IMAGE_URL, ITEM_IMAGE_URL } from "./config";
 import AddButton from "./AddButton";
 import Notice from "./Notice";
@@ -46,8 +46,9 @@ const MenuItem = ({ item, restaurant }) => (
   </li>
 );
 
-const Section = ({ section, restaurant, open, onToggle }) => (
-  <section className="border-b-8 border-gray-100">
+const Section = ({ id, section, restaurant, open, onToggle }) => (
+  // scroll-mt keeps the heading below the sticky header and search bar.
+  <section id={id} className="border-b-8 border-gray-100 scroll-mt-60">
     <h2>
       <button className="w-full flex justify-between items-center py-4 text-left font-bold text-lg text-gray-800" aria-expanded={open} onClick={onToggle}>
         {section.title} ({section.items.length})
@@ -67,6 +68,8 @@ const RestaurantMenu = () => {
   const { data, error, notFound, loading, retry } = useRestaurant(id);
   // First section open by default; open/close the rest (an accordion).
   const [openIndex, setOpenIndex] = useState(0);
+  const [query, setQuery] = useState("");
+  const [vegOnly, setVegOnly] = useState(false);
   const count = useSelector(selectCount);
   const subtotal = useSelector(selectSubtotal);
   const cartRestaurant = useSelector((store) => store.cart.restaurant);
@@ -87,6 +90,32 @@ const RestaurantMenu = () => {
   }
 
   const { restaurant, sections, source } = data;
+
+  // Dish search and the Veg-only switch narrow every section at once.
+  const q = query.trim().toLowerCase();
+  const filtering = Boolean(q) || vegOnly;
+  const hasNonVeg = sections.some((s) => s.items.some((item) => !item.veg));
+  const visibleSections = sections
+    .map((s, index) => ({
+      ...s,
+      index,
+      items: s.items.filter(
+        (item) =>
+          (!vegOnly || item.veg) &&
+          (!q || item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q))
+      ),
+    }))
+    .filter((s) => s.items.length);
+  const matchCount = visibleSections.reduce((n, s) => n + s.items.length, 0);
+
+  // Section buttons: open that section and scroll to it.
+  const jumpTo = (index) => {
+    setOpenIndex(index);
+    requestAnimationFrame(() =>
+      document.getElementById(`menu-section-${index}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
+    );
+  };
+
   return (
     <main className="max-w-3xl mx-auto px-4 py-6 pb-28">
       <button type="button" onClick={goBack} className="text-sm text-orange-600 hover:underline">← All restaurants</button>
@@ -117,16 +146,69 @@ const RestaurantMenu = () => {
         </p>
       )}
 
-      <div className="mt-4">
-        {sections.map((section, i) => (
-          <Section
-            key={section.title + i}
-            section={section}
-            restaurant={restaurant}
-            open={openIndex === i}
-            onToggle={() => setOpenIndex(openIndex === i ? -1 : i)}
+      <div className="sticky top-24 z-30 mt-4 -mx-4 px-4 py-3 bg-[#fffaf5]/95 backdrop-blur border-b border-gray-200 space-y-3">
+        <div className="flex items-center gap-3">
+          <div className="relative flex-1">
+            <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+            <input
+              type="search"
+              className="w-full border border-gray-300 rounded-full pl-10 pr-4 py-2.5 bg-white focus:outline-none focus:border-orange-500"
+              placeholder="Search for dishes"
+              aria-label="Search for dishes"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+          {hasNonVeg && (
+            <label className="flex items-center gap-2 cursor-pointer select-none text-sm font-semibold text-gray-700">
+              <input type="checkbox" className="sr-only peer" checked={vegOnly} onChange={(e) => setVegOnly(e.target.checked)} />
+              <span className="relative w-11 h-6 rounded-full bg-gray-300 peer-checked:bg-green-600 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-500" aria-hidden="true" />
+              Veg only
+            </label>
+          )}
+        </div>
+        {sections.length > 1 && !filtering && (
+          <nav className="flex gap-2 overflow-x-auto pb-1" aria-label="Menu sections">
+            {sections.map((section, i) => (
+              <button
+                key={section.title + i}
+                type="button"
+                className={`shrink-0 px-3 py-1.5 rounded-full border text-sm font-medium ${openIndex === i ? "bg-orange-500 border-orange-500 text-white" : "bg-white border-gray-300 text-gray-700 hover:border-orange-400"}`}
+                onClick={() => jumpTo(i)}
+              >
+                {section.title}
+              </button>
+            ))}
+          </nav>
+        )}
+      </div>
+
+      {filtering && (
+        <p className="mt-3 text-sm text-gray-500" aria-live="polite">
+          {matchCount} dish{matchCount === 1 ? "" : "es"} found
+        </p>
+      )}
+
+      <div className="mt-2">
+        {visibleSections.length === 0 ? (
+          <Notice
+            title="No dishes match"
+            text={vegOnly && !query ? "This restaurant has no veg dishes." : "Try another dish name, or turn off Veg only."}
+            action={<button className="btn-primary" onClick={() => { setQuery(""); setVegOnly(false); }}>Clear search</button>}
           />
-        ))}
+        ) : (
+          visibleSections.map((section) => (
+            <Section
+              key={section.title + section.index}
+              id={`menu-section-${section.index}`}
+              section={section}
+              restaurant={restaurant}
+              // While searching, every matching section is open.
+              open={filtering || openIndex === section.index}
+              onToggle={() => !filtering && setOpenIndex(openIndex === section.index ? -1 : section.index)}
+            />
+          ))
+        )}
       </div>
 
       {count > 0 && cartRestaurant?.id === restaurant.id && (
