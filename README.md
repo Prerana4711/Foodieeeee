@@ -2,6 +2,8 @@
 
 A food ordering app: browse restaurants near you, explore their menus, and build an order.
 
+**Live demo:** https://foodieeeee-ten.vercel.app/ · Built by [Prerana Gupta](https://portfoliodec2026.vercel.app/)
+
 ## Features
 - Restaurants from Swiggy's public listings (Surat), with photos, ratings, delivery time, cost for two and offers
 - Search by restaurant, cuisine or area
