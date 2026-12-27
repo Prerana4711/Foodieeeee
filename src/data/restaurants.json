@@ -1,0 +1,404 @@
+{
+  "savedAt": "2026-12-27",
+  "city": "Surat",
+  "restaurants": [
+    {
+      "id": "773198",
+      "name": "Kailash Sweets & Snacks",
+      "imageId": "2c3e34864b51285e003176b1a898d844",
+      "area": "Nanpura",
+      "cuisines": [
+        "Sweets",
+        "Desserts",
+        "Fast Food"
+      ],
+      "rating": 4.6,
+      "ratingCount": "6.3K+",
+      "costForTwo": "₹300 for two",
+      "eta": "10-15 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "96048",
+      "name": "Shree Sai Snacks And Fast Food",
+      "imageId": "dbqj3eqdlxerbgwbknij",
+      "area": "LP Savani Road",
+      "cuisines": [
+        "South Indian",
+        "Burgers",
+        "Ice Cream",
+        "Pizzas"
+      ],
+      "rating": 4.6,
+      "ratingCount": "14K+",
+      "costForTwo": "₹200 for two",
+      "eta": "20-25 mins",
+      "veg": true,
+      "offer": ""
+    },
+    {
+      "id": "841660",
+      "name": "Domino's Pizza",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2026/10/23/c8900d09-c7c0-4d14-b2b5-8689d247e1b7_841660.JPG",
+      "area": "Aman Nagar",
+      "cuisines": [
+        "Pizzas",
+        "Italian",
+        "Pastas",
+        "Desserts"
+      ],
+      "rating": 4.5,
+      "ratingCount": "2.1K+",
+      "costForTwo": "₹400 for two",
+      "eta": "15-20 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "100721",
+      "name": "McDonald's",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2026/6/18/32713eba-d278-4000-bbc4-5cff1b70bd42_100721.JPG",
+      "area": "Rustampura",
+      "cuisines": [
+        "Burgers",
+        "Beverages",
+        "Cafe",
+        "Desserts"
+      ],
+      "rating": 4.3,
+      "ratingCount": "15K+",
+      "costForTwo": "₹400 for two",
+      "eta": "10-15 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "65028",
+      "name": "Subway",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2025/6/12/5a6e81d4-b945-4d3a-9ee7-bf498fe5f3c5_65028.jpg",
+      "area": "MILESTONE LEON",
+      "cuisines": [
+        "sandwich",
+        "Salads",
+        "wrap",
+        "Healthy Food"
+      ],
+      "rating": 4.2,
+      "ratingCount": "8.1K+",
+      "costForTwo": "₹350 for two",
+      "eta": "15-20 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "71037",
+      "name": "Tipsy Topsy ( since 1987 )",
+      "imageId": "iwpeojz7oypwikw1slrw",
+      "area": "Nanpura",
+      "cuisines": [
+        "North Indian",
+        "Thalis",
+        "Chinese",
+        "Fast Food",
+        "Street Food",
+        "Snacks"
+      ],
+      "rating": 4.4,
+      "ratingCount": "18K+",
+      "costForTwo": "₹400 for two",
+      "eta": "15-20 mins",
+      "veg": true,
+      "offer": ""
+    },
+    {
+      "id": "75316",
+      "name": "Mudita Ni Mithaio",
+      "imageId": "tzmhqmaypsz11rjkthbz",
+      "area": "Nanpura",
+      "cuisines": [
+        "Sweets",
+        "Desserts",
+        "Fast Food"
+      ],
+      "rating": 4.5,
+      "ratingCount": "23K+",
+      "costForTwo": "₹400 for two",
+      "eta": "10-15 mins",
+      "veg": true,
+      "offer": ""
+    },
+    {
+      "id": "81489",
+      "name": "Cinera Hotel",
+      "imageId": "rwrx0qiwoytubgrk1a8i",
+      "area": "Cinema Road",
+      "cuisines": [
+        "Chinese",
+        "Pizzas",
+        "Biryani"
+      ],
+      "rating": 4.3,
+      "ratingCount": "5.1K+",
+      "costForTwo": "₹300 for two",
+      "eta": "10-15 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "766502",
+      "name": "Theobroma",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2026/12/18/a238f374-7203-4ebf-b0ae-a87b146d556c_766502.JPG",
+      "area": "Athwa",
+      "cuisines": [
+        "Bakery",
+        "Desserts"
+      ],
+      "rating": 4.6,
+      "ratingCount": "2.3K+",
+      "costForTwo": "₹400 for two",
+      "eta": "15-20 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "66592",
+      "name": "Burger King",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2026/11/5/a1381815-7e2d-40fa-814c-0709950ff6e2_66592.JPG",
+      "area": "Adajan Gam",
+      "cuisines": [
+        "Burgers",
+        "American"
+      ],
+      "rating": 4.3,
+      "ratingCount": "70K+",
+      "costForTwo": "₹350 for two",
+      "eta": "15-20 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "236083",
+      "name": "KFC",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2026/11/17/a2f27f24-ce26-4003-8675-83d825bfd61f_236083.JPG",
+      "area": "Adajan Gam",
+      "cuisines": [
+        "Burgers",
+        "Fast Food",
+        "Rolls & Wraps"
+      ],
+      "rating": 4,
+      "ratingCount": "10K+",
+      "costForTwo": "₹400 for two",
+      "eta": "25-30 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "502595",
+      "name": "Gopal Locho",
+      "imageId": "vmtofrpnhz3kvm0fkfnu",
+      "area": "Sayedpura",
+      "cuisines": [
+        "Snacks",
+        "Street Food"
+      ],
+      "rating": 4.6,
+      "ratingCount": "1.4K+",
+      "costForTwo": "₹290 for two",
+      "eta": "10-15 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "205488",
+      "name": "Jay Jalaram Thali",
+      "imageId": "56d5abe62452d827b7480c4f5515460a",
+      "area": "Gopipura",
+      "cuisines": [
+        "Thalis",
+        "Gujarati",
+        "Punjabi",
+        "Chinese",
+        "Biryani"
+      ],
+      "rating": 3.7,
+      "ratingCount": "29K+",
+      "costForTwo": "₹250 for two",
+      "eta": "15-20 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "225325",
+      "name": "Delhi Dastarkhwan Restaurant",
+      "imageId": "f7cab267ac86d8baadd8c0a8e3c95348",
+      "area": "Chowk Bazar",
+      "cuisines": [
+        "Biryani",
+        "Mughlai",
+        "Tandoor",
+        "Seafood",
+        "Kebabs",
+        "shawarma",
+        "Buffalo meat"
+      ],
+      "rating": 4.1,
+      "ratingCount": "22K+",
+      "costForTwo": "₹300 for two",
+      "eta": "10-15 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "565293",
+      "name": "Wendy's Burgers",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2025/1/11/6a328a84-014a-402d-9a6a-3dd634b0239e_565293.JPG",
+      "area": "Rander Road",
+      "cuisines": [
+        "Burgers",
+        "Fast Food",
+        "wrap"
+      ],
+      "rating": 4.3,
+      "ratingCount": "3.0K+",
+      "costForTwo": "₹200 for two",
+      "eta": "20-25 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "736848",
+      "name": "Haldiram's Restaurant",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2026/9/26/1f7f535c-d322-484e-8aa2-fed7ae16a7bf_736848.jpg",
+      "area": "Piplod",
+      "cuisines": [
+        "North Indian",
+        "Chaat",
+        "Chinese",
+        "South Indian",
+        "Fast Food",
+        "Snacks",
+        "sandwich",
+        "Burger",
+        "pizza",
+        "Pasta"
+      ],
+      "rating": 4.3,
+      "ratingCount": "6.8K+",
+      "costForTwo": "₹400 for two",
+      "eta": "15-20 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "456090",
+      "name": "Mahalaxmi Juice And Fast Food Corner",
+      "imageId": "zklivmqduux38pw9ikax",
+      "area": "Adajan Patiya",
+      "cuisines": [
+        "Ice Cream",
+        "Burgers",
+        "Pizzas",
+        "Salads",
+        "Beverages"
+      ],
+      "rating": 4.7,
+      "ratingCount": "35K+",
+      "costForTwo": "₹300 for two",
+      "eta": "10-15 mins",
+      "veg": true,
+      "offer": ""
+    },
+    {
+      "id": "441714",
+      "name": "La Pino'z Pizza",
+      "imageId": "ndknyqh3yz3qu5ohrhhu",
+      "area": "Bhagal",
+      "cuisines": [
+        "Pizzas",
+        "Pastas",
+        "Italian",
+        "Desserts",
+        "Beverages"
+      ],
+      "rating": 4.3,
+      "ratingCount": "5.0K+",
+      "costForTwo": "₹300 for two",
+      "eta": "15-20 mins",
+      "veg": true,
+      "offer": ""
+    },
+    {
+      "id": "865377",
+      "name": "The Belgian Waffle Co.",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2025/6/16/770344b3-4d4f-4a0e-8a1a-7da5bc3a9f98_865377.jpg",
+      "area": "Athwa",
+      "cuisines": [
+        "Coffee",
+        "Waffle",
+        "Desserts"
+      ],
+      "rating": 4.6,
+      "ratingCount": "818",
+      "costForTwo": "₹200 for two",
+      "eta": "15-20 mins",
+      "veg": true,
+      "offer": ""
+    },
+    {
+      "id": "193557",
+      "name": "LunchBox - Meals and Thalis",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2026/10/8/2d67f972-8c64-47fd-b526-1b69340b4f6d_193557.JPG",
+      "area": "Adajan Patiya",
+      "cuisines": [
+        "Thalis",
+        "North Indian",
+        "Biryani"
+      ],
+      "rating": 4.3,
+      "ratingCount": "6.3K+",
+      "costForTwo": "₹300 for two",
+      "eta": "20-25 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "205417",
+      "name": "Nawab's Kitchen",
+      "imageId": "utrxflaxckcsg9jajlhu",
+      "area": "Lalgate",
+      "cuisines": [
+        "Punjabi",
+        "Biryani",
+        "Chinese",
+        "North Indian",
+        "Tandoor",
+        "Thalis",
+        "Combos"
+      ],
+      "rating": 4.4,
+      "ratingCount": "8.5K+",
+      "costForTwo": "₹350 for two",
+      "eta": "25-30 mins",
+      "veg": false,
+      "offer": ""
+    },
+    {
+      "id": "1134895",
+      "name": "Burger King",
+      "imageId": "RX_THUMBNAIL/IMAGES/VENDOR/2026/11/5/4824be57-e8a9-40b8-b5df-3b3a0386361f_1134895.JPG",
+      "area": "Milestone Vibrant, opposite Apple Hospital",
+      "cuisines": [
+        "Burgers",
+        "American"
+      ],
+      "rating": 4.2,
+      "ratingCount": "5.7K+",
+      "costForTwo": "₹350 for two",
+      "eta": "10-15 mins",
+      "veg": false,
+      "offer": ""
+    }
+  ]
+}

@@ -24,4 +24,6 @@ chrome-user-data
 *.iml
 .vscode
 *.swp
-*.swo
+*.swo.vercel
+.env
+.env*.local

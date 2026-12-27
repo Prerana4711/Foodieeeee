@@ -1,58 +1,60 @@
-import React from 'react'
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import usePageTitle from "./utils/usePageTitle";
+
+// Config-driven FAQ: add a question here and it appears on the page.
+const FAQ = [
+  {
+    q: "How do I place an order?",
+    a: "Open a restaurant, tap ADD on the dishes you want, then open the cart and tap Place order. This is a portfolio demo, so no real order is placed and nothing is charged.",
+  },
+  {
+    q: "Why can my cart hold only one restaurant?",
+    a: "Like real delivery apps, one order comes from one kitchen. If you add a dish from another restaurant, Foodiee asks before starting a new cart.",
+  },
+  {
+    q: "Where does the restaurant data come from?",
+    a: "Restaurants come live from Swiggy's public listings for Surat. When Swiggy doesn't respond, Foodiee shows a saved list instead, and when it doesn't share a menu, you'll see a clearly marked sample menu.",
+  },
+  {
+    q: "Is my cart saved?",
+    a: "Yes. Your cart is kept in this browser, so it's still there after a refresh.",
+  },
+  {
+    q: "How are delivery fee and taxes worked out?",
+    a: "Delivery is ₹39, or free on orders of ₹499 and above. Taxes are 5% of the item total.",
+  },
+];
 
 const Help = () => {
-    return (
-        <div className=" w-screen h-[100%] mx-auto pl-10 p-6 bg-yellow-100 text-gray-500">
-          <h1 className="text-3xl font-bold text-center mb-8 text-yellow-500 underline">Help & Support</h1>
-    
-          <section className="mb-6">
-            <h2 className="text-2xl font-semibold mb-4 text-yellow-500 underline">Frequently Asked Questions (FAQ)</h2>
-            <div className="space-y-4">
-              <div className='hover:text-2xl transiton-all duration-1000'>
-                <h3 className="text-lg font-medium text-yellow-500 underline">How do I place an order?</h3>
-                <p>To place an order, simply browse our menu, select your items, and click on the "Order Now" button. You'll be prompted to log in or sign up, and then you can proceed with payment and checkout.</p>
-              </div>
-              <div className='hover:text-2xl transiton-all duration-1000'>
-                <h3 className="text-lg font-medium text-yellow-500 underline">Can I track my order?</h3>
-                <p>Yes! Once your order is placed, you can track its status in real-time through the app. You'll receive updates about when your food is on its way and when it will arrive.</p>
-              </div>
-              <div className='hover:text-2xl transiton-all duration-1000'>
-                <h3 className="text-lg font-medium text-yellow-500 underline">What should I do if my order is incorrect?</h3>
-                <p>If there’s an issue with your order, please contact our support team immediately through the "Help & Support" section in the app. We will work to resolve the issue as quickly as possible.</p>
-              </div>
-              <div className='hover:text-2xl transiton-all duration-1000'>
-                <h3 className="text-lg font-medium text-yellow-500 underline">How can I update my payment information?</h3>
-                <p>You can update your payment information in the "Account Settings" section of the app. From there, select "Payment Methods" and update your details.</p>
-              </div>
-            </div>
-          </section>
-    
-          <section className="mb-6">
-            <h2 className="text-2xl font-semibold mb-4 text-yellow-500 underline">Contact Support</h2>
-            <p className='hover:text-2xl transiton-all duration-1000'>If you need further assistance, please don’t hesitate to reach out to our support team. We are here to help!</p>
-            <ul className="mt-4 space-y-2">
-              <li className='hover:text-2xl transiton-all duration-1000'><strong className='text-yellow-500'>Email:</strong> support@foodieapp.com</li>
-              <li className='hover:text-2xl transiton-all duration-1000'><strong className='text-yellow-500'>Phone:</strong> +91 8009699843</li>
-              <li className='hover:text-2xl transiton-all duration-1000'><strong className='text-yellow-500'>Live Chat:</strong> Available through the app</li>
-            </ul>
-          </section>
-    
-          <section>
-            <h2 className="text-2xl font-semibold mb-4 text-yellow-500 underline">Troubleshooting</h2>
-            <div className="space-y-4">
-              <div className='hover:text-2xl transiton-all duration-1000'>
-                <h3 className="text-lg font-medium text-yellow-500 underline">App is not loading or crashing</h3>
-                <p>Try restarting the app or reinstalling it. If the issue persists, please contact us via email or chat for further assistance.</p>
-              </div>
-              <div className='hover:text-2xl transiton-all duration-1000'>
-                <h3 className="text-lg font-medium text-yellow-500 underline">Payment issues</h3>
-                <p>If your payment is unsuccessful, check your payment details and try again. If the issue continues, please reach out to our support team for assistance.</p>
-              </div>
-            </div>
-          </section>
-        </div>
-      );
-    
-}
+  usePageTitle("Help");
+  const [open, setOpen] = useState(0);
+  return (
+    <main className="max-w-3xl mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold text-gray-800">Help &amp; support</h1>
+      <p className="text-gray-500 mt-1 mb-6">Frequently asked questions</p>
+      <div className="space-y-3">
+        {FAQ.map(({ q, a }, i) => (
+          <div key={q} className="bg-white rounded-xl shadow-sm border border-yellow-200">
+            <h2>
+              <button
+                className="w-full flex justify-between items-center gap-4 px-5 py-4 text-left font-semibold text-gray-800"
+                aria-expanded={open === i}
+                onClick={() => setOpen(open === i ? -1 : i)}
+              >
+                {q}
+                <span className="text-orange-500" aria-hidden="true">{open === i ? "−" : "+"}</span>
+              </button>
+            </h2>
+            {open === i && <p className="px-5 pb-5 text-gray-600">{a}</p>}
+          </div>
+        ))}
+      </div>
+      <p className="mt-8 text-gray-600">
+        Still need help? <Link className="text-orange-600 font-semibold hover:underline" to="/contact">Contact us</Link>.
+      </p>
+    </main>
+  );
+};
 
-export default Help
+export default Help;

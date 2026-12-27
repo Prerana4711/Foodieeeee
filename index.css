@@ -2,22 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-
-
-
-@media(max-width:768px) {
-   .image{
-     height:0px;
-     width:0px;
-   }
-   
+@layer components {
+  .btn-primary {
+    @apply inline-block bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full px-6 py-3 shadow transition-colors;
+  }
 }
 
-@media (min-width:768px) and (max-width:843px){
-   .image{
-      height: 50px;
-      width:50px;
-      padding-top:24px;
-   }
+/* A light app: keep the page light even when the device uses dark mode. */
+html {
+  color-scheme: light;
+  background-color: #fffaf5;
 }
 
+:focus-visible {
+  outline: 3px solid #f97316;
+  outline-offset: 2px;
+}

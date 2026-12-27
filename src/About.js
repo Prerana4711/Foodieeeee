@@ -1,86 +1,44 @@
-import {Outlet } from "react-router-dom";
-import ProfileClassComp from './ProfileClass.js';
-import ProfileFunComp from './Profile.js';
-import { Component } from "react";
-import userContext from "./utils/userContext.js";
-import logo from "./foodvilla.png";
+import { Link } from "react-router-dom";
+import usePageTitle from "./utils/usePageTitle";
 
-class About extends Component{
-  constructor(props){
-    super(props);
-   // console.log("constructor-parent")
+const Card = ({ title, children }) => (
+  <section className="bg-white rounded-2xl shadow-md p-6 border-l-4 border-orange-400 hover:shadow-lg transition-shadow">
+    <h2 className="font-bold text-xl text-orange-600 mb-2">{title}</h2>
+    <div className="text-gray-700 leading-relaxed">{children}</div>
+  </section>
+);
 
-  }
-  componentDidMount(){
-  //console.log("compdidmount-parent")
-  }
-render(){
- // console.log(" render-parent")
-
+const About = () => {
+  usePageTitle("About");
   return (
-    <div className=" w-screen">
-   
-    <div className=" text-orange-400  hover:border-4 my-3 mb-3 ml-2 p-2 rounded-lg  shadow-lg  hover:bg-yellow-100  hover:text-2xl  transition-all duration-1000">
-    <h1 className="font-bold pb-2 underline">About Us</h1>
-     
-       Welcome to Foodie, where we bring delicious food right to your fingertips!
-
-At Foodie, we’re passionate about connecting food lovers with their favorite meals. Whether you're craving a quick snack, a hearty meal, or exploring new cuisines, we’ve got you covered.
-    
-    </div>
-    <br/>
-    <div className=" text-orange-400  my-3 mb-3 ml-2 p-2 rounded-lg  shadow-lg hover:border-4 hover:bg-yellow-100  hover:text-2xl  transition-all duration-1000">
-    <h1 className="font-bold pb-2 underline ">Our Mission </h1>
-    
-    We aim to make food ordering simple, fast, and enjoyable. With a vast network of restaurants, cafes, and home kitchens, we strive to ensure that your dining experience is always delightful and hassle-free.
-    </div>
-    <br/>
-    <div  className=" text-orange-400 hover:border-4 my-3 mb-3 ml-2 p-2 rounded-lg  shadow-lg  hover:bg-yellow-100  hover:text-2xl  transition-all duration-1000">
-<h1 className="font-bold pb-2 underline">Why Choose Us?</h1>
-<strong>Variety</strong>: Access a wide range of cuisines and dishes to satisfy every craving.
-<br/>
-<strong>Convenience</strong>: Order your favorite meals anytime, anywhere, with just a few taps.
-<br/>
-<strong>Quality</strong>: Partnering with trusted restaurants ensures fresh, high-quality food.
-<br/>
-<strong>Speed</strong>: Fast and reliable delivery, so your food arrives just the way you like it.
-</div>
-<br/>
-<div  className=" text-orange-400 hover:border-4 my-3 mb-3 ml-2 p-2 rounded-lg  shadow-lg  hover:bg-yellow-100  hover:text-2xl  transition-all duration-1000">
-<h1 className="font-bold pb-2 underline">Join Us on a Culinary Journey</h1>
-
-At Foodie, we’re more than just a food app. We’re your partner in discovering new flavors, supporting local eateries, and making every meal memorable.
-
-Download the app today and taste the difference with Foodie!
-</div>
-<br/>
-<div  className="  text-orange-400 hover:border-4 my-3 mb-3 ml-2 p-2 rounded-lg  shadow-lg  hover:bg-yellow-100  hover:text-2xl  transition-all duration-1000">
-     <h1 className="font-bold pb-2 underline">Contact Us </h1>
-       <strong>Phone No. -</strong> +91 9180989098
-       <br/>
-       <strong>Gmail -</strong> 210004008@hbtu.ac.in
-       </div>
-      
-     
-     
-      
-      
-       
-    
-   
-   
-    </div>
+    <main className="max-w-3xl mx-auto px-4 py-8 space-y-5">
+      <h1 className="text-3xl font-bold text-gray-800">About Foodiee</h1>
+      <Card title="About us">
+        Welcome to Foodiee, where we bring delicious food right to your fingertips! We're passionate about connecting
+        food lovers with their favourite meals. Whether you're craving a quick snack, a hearty meal or a new cuisine,
+        we've got you covered.
+      </Card>
+      <Card title="Our mission">
+        We aim to make food ordering simple, fast and enjoyable, with a wide network of restaurants, cafes and home
+        kitchens so that every meal is delightful and hassle-free.
+      </Card>
+      <Card title="Why choose us?">
+        <ul className="list-disc pl-5 space-y-1">
+          <li><strong>Variety:</strong> a wide range of cuisines and dishes for every craving.</li>
+          <li><strong>Convenience:</strong> order your favourite meals anytime, anywhere.</li>
+          <li><strong>Quality:</strong> trusted restaurants and fresh food.</li>
+          <li><strong>Speed:</strong> fast, reliable delivery, so food arrives just the way you like it.</li>
+        </ul>
+      </Card>
+      <Card title="Join us on a culinary journey">
+        Foodiee is more than a food app. It's your partner in discovering new flavours, supporting local eateries and
+        making every meal memorable.
+      </Card>
+      <Card title="Contact us">
+        Questions or feedback? <Link className="text-orange-600 font-semibold hover:underline" to="/contact">Get in touch</Link>.
+      </Card>
+    </main>
   );
-}
-}
-export default About;                                                                                          
-                    
+};
 
-
-                                                 
-
-                                              
-
-                                                 
-
-
+export default About;
